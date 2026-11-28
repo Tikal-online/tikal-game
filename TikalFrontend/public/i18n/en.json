@@ -54,7 +54,11 @@
     "active": {
       "players-header": "Players",
       "my-turn": "Your turn",
-      "end-turn-button-label": "End turn"
+      "end-turn-button-label": "End turn",
+      "menu": {
+        "header": "Menu",
+        "leave-game": "Leave game"
+      }
     },
     "board": {
       "focus-hint": "Click on the board to focus"

@@ -41,4 +41,24 @@
       />
     }
   </aside>
+  <p-dialog
+    [dismissableMask]="true"
+    [draggable]="false"
+    [header]="t('menu.header')"
+    [modal]="true"
+    [resizable]="false"
+    [(visible)]="isMenuOpen"
+  >
+    <ul class="menu">
+      <li>
+        <tikal-button
+          colour="danger"
+          type="button"
+          [isLoading]="isLeaving()"
+          [label]="t('menu.leave-game')"
+          (clicked)="leaveGame()"
+        />
+      </li>
+    </ul>
+  </p-dialog>
 </ng-container>

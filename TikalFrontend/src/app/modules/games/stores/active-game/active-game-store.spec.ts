@@ -37,6 +37,7 @@ describe('ActiveGameStore', () => {
     getNextTile: vi.fn(),
     placeTile: vi.fn(),
     endTurn: vi.fn(),
+    leaveGame: vi.fn(),
   };
 
   const activeGameConnection = {
@@ -442,6 +443,86 @@ describe('ActiveGameStore', () => {
 
     // then
     expect(activeGameService.endTurn).not.toHaveBeenCalled();
+  });
+
+  // ------------------------------------------------------------------------
+  // leaving the game
+  // ------------------------------------------------------------------------
+
+  test.for<Game>(GAME_TESTCASES)(
+    'given game $id when leaveGame then leaves the game',
+    async (game: Game) => {
+      // given
+      const store = TestBed.inject(ActiveGameStore);
+
+      activeGameService.getActiveGame.mockReturnValueOnce(of(game));
+      activeGameService.leaveGame.mockResolvedValueOnce(ok());
+      TestBed.runInInjectionContext(() => {
+        store.loadActiveGame();
+      });
+      TestBed.tick();
+
+      // when
+      await store.leaveGame();
+
+      // then
+      expect(activeGameService.leaveGame).toHaveBeenCalledExactlyOnceWith(game.id);
+    },
+  );
+
+  test.for<Game>(GAME_TESTCASES)(
+    'given the backend lets me leave game $id when leaveGame then clears the game',
+    async (game: Game) => {
+      // given
+      const store = TestBed.inject(ActiveGameStore);
+
+      activeGameService.getActiveGame.mockReturnValueOnce(of(game));
+      activeGameService.leaveGame.mockResolvedValueOnce(ok());
+      TestBed.runInInjectionContext(() => {
+        store.loadActiveGame();
+      });
+      TestBed.tick();
+
+      // when
+      await store.leaveGame();
+
+      // then
+      expect(store.game()).toBeNull();
+      expect(store.loadingStatus()).toEqual('initial');
+    },
+  );
+
+  test.for([
+    { name: 'GameNotFound', error: { type: 'GameNotFound' as const } },
+    { name: 'PlayerNotInGame', error: { type: 'PlayerNotInGame' as const } },
+  ])('given the backend answers $name when leaveGame then keeps the game', async ({ error }) => {
+    // given
+    const store = TestBed.inject(ActiveGameStore);
+
+    activeGameService.getActiveGame.mockReturnValueOnce(of(DEFAULT_TEST_GAME));
+    activeGameService.leaveGame.mockResolvedValueOnce(err(error));
+    TestBed.runInInjectionContext(() => {
+      store.loadActiveGame();
+    });
+    TestBed.tick();
+
+    // when
+    await store.leaveGame();
+
+    // then
+    expect(store.game()).toEqual(DEFAULT_TEST_GAME);
+    expect(store.loadingStatus()).toEqual('loaded');
+  });
+
+  test('given no active game when leaveGame then does not leave a game', async () => {
+    // given
+    const store = TestBed.inject(ActiveGameStore);
+
+    // when
+    await store.leaveGame();
+
+    // then
+    expect(activeGameService.leaveGame).not.toHaveBeenCalled();
   });
 
   // ------------------------------------------------------------------------

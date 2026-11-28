@@ -173,6 +173,20 @@ export const ActiveGameStore = signalStore(
       await store._activeGameService.endTurn(game.id);
     },
 
+    async leaveGame(): Promise<void> {
+      const game = store.game();
+
+      if (!game) {
+        return;
+      }
+
+      const result = await store._activeGameService.leaveGame(game.id);
+
+      if (result.isOk()) {
+        patchState(store, { game: null, loadingStatus: 'initial' });
+      }
+    },
+
     rotateDrawnTile(steps: number): void {
       if (!store.drawnTile()) {
         return;

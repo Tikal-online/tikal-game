@@ -9,3 +9,5 @@ export type NotCurrentPlayer = { type: 'NotCurrentPlayer' };
 export type TileMustBeDrawnFirst = { type: 'TileMustBeDrawnFirst' };
 
 export type TileCannotBePlaced = { type: 'TileCannotBePlaced' };
+
+export type PlayerNotInGame = { type: 'PlayerNotInGame' };
