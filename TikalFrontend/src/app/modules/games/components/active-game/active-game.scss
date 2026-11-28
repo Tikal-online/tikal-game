@@ -75,3 +75,20 @@ ul {
 tikal-turn-status {
   width: auto;
 }
+
+.menu {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0.5rem;
+
+  min-width: 14rem;
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+
+  tikal-button {
+    display: block;
+  }
+}

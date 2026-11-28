@@ -7,6 +7,7 @@ import {
   GameNotFound,
   InvalidTurnPhase,
   NotCurrentPlayer,
+  PlayerNotInGame,
   NoTilesLeft,
   TileCannotBePlaced,
   TileMustBeDrawnFirst,
@@ -104,6 +105,25 @@ export class ActiveGameService {
           return of(err({ type: 'NotCurrentPlayer' } as const));
         } else if (error.status === 409) {
           return of(err({ type: 'InvalidTurnPhase' } as const));
+        }
+
+        return throwError(() => error);
+      }),
+    );
+
+    return firstValueFrom(request);
+  }
+
+  leaveGame(gameId: number): Promise<Result<void, GameNotFound | PlayerNotInGame>> {
+    const request = this.http.delete<void>(`${this.url}/${gameId}/Players/me`).pipe(
+      map(() => ok()),
+      catchError((error: HttpErrorResponse) => {
+        if (error.status === 404) {
+          if (error.error?.title === 'Player is not in the given game') {
+            return of(err({ type: 'PlayerNotInGame' } as const));
+          }
+
+          return of(err({ type: 'GameNotFound' } as const));
         }
 
         return throwError(() => error);

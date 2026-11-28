@@ -309,4 +309,62 @@ describe('ActiveGameService', () => {
       await expect(promise).rejects.toMatchObject({ status: error.status });
     },
   );
+
+  // ------------------------------------------------------------------------
+  // leaveGame
+  // ------------------------------------------------------------------------
+
+  test('leaveGame sends DELETE /Api/Games/{id}/Players/me and returns ok', async () => {
+    // given
+    const promise = service.leaveGame(DEFAULT_TEST_GAME.id);
+
+    // when & then
+    const req = http.expectOne({
+      method: 'DELETE',
+      url: `/Api/Games/${DEFAULT_TEST_GAME.id}/Players/me`,
+    });
+    req.flush(null);
+
+    expect((await promise).isOk()).toBe(true);
+  });
+
+  test.for([
+    { title: 'Game not found', expected: 'GameNotFound' },
+    { title: 'Player is not in the given game', expected: 'PlayerNotInGame' },
+  ])(
+    'leaveGame returns $expected when DELETE /Api/Games/{id}/Players/me returns 404 $title',
+    async ({ title, expected }) => {
+      // given
+      const promise = service.leaveGame(DEFAULT_TEST_GAME.id);
+
+      // when & then
+      const req = http.expectOne({
+        method: 'DELETE',
+        url: `/Api/Games/${DEFAULT_TEST_GAME.id}/Players/me`,
+      });
+      req.flush({ title }, NOT_FOUND);
+
+      const result = await promise;
+
+      expect(result.isErr() && result.error.type).toEqual(expected);
+    },
+  );
+
+  test.for<HttpResponseData>(ERROR_RESPONSES.filter((error) => error.status !== 404))(
+    'leaveGame throws error when DELETE /Api/Games/{id}/Players/me returns $status',
+    async (error: HttpResponseData) => {
+      // given
+      const promise = service.leaveGame(DEFAULT_TEST_GAME.id);
+
+      // when
+      const req = http.expectOne({
+        method: 'DELETE',
+        url: `/Api/Games/${DEFAULT_TEST_GAME.id}/Players/me`,
+      });
+      req.flush('', error);
+
+      // then
+      await expect(promise).rejects.toMatchObject({ status: error.status });
+    },
+  );
 });
