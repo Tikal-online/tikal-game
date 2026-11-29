@@ -1,6 +1,6 @@
 namespace Games.Domain.Entities.Moves;
 
-public abstract class Move
+public interface Move
 {
-    public abstract bool Validate(Game game);
+    bool Validate(Game game);
 }

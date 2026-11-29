@@ -9,23 +9,12 @@ public sealed class RecruitMove : Move
 
     public required TroopType TroopType { get; init; }
 
-    private static IReadOnlyList<MoveRule<RecruitMove>> Rules =>
+    private static readonly IReadOnlyList<MoveRule<RecruitMove>> Rules =
     [
         RecruitMoveRules.MustBeValidRecruitField
     ];
 
-    public override bool Validate(Game game)
-    {
-        foreach (var rule in Rules)
-        {
-            if (!rule(game, this))
-            {
-                return false;
-            }
-        }
-
-        return true;
-    }
+    public bool Validate(Game game) => Rules.All(rule => rule(game, this));
 }
 
 public static class RecruitMoveRules
