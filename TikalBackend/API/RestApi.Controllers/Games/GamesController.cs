@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 using OneOf;
 using OneOf.Types;
 using RestApi.Controllers.Games.Dtos;
+using RestApi.Controllers.Games.Dtos.Moves;
 using RestApi.Controllers.Games.Mappers;
 using Shared.Api;
 using Shared.Contracts.Errors;
@@ -131,6 +132,30 @@ public sealed partial class GamesController : ApiController
             gameNotFound => GameNotFound(Id),
             unpriviliged => Unprivileged(),
             invalidTurnPhase => InvalidTurnPhase(Id)
+        );
+    }
+
+    [HttpPost("{Id:long}/Move")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<IActionResult> ApplyMove(long Id, MoveDto moveDto, CancellationToken cancellationToken)
+    {
+        var move = MoveModelMapper.MoveDtoToMoveModel(moveDto);
+
+        var command = new ApplyMoveCommand(accountContext.Account.UserId, Id, move);
+
+        var result = await bus.InvokeAsync<OneOf<Success, GameNotFound, Unprivileged, InvalidTurnPhase, InvalidMove>>(
+            command,
+            cancellationToken
+        );
+
+        return result.Match<IActionResult>(
+            success => Ok(),
+            gameNotFound => GameNotFound(Id),
+            unpriviliged => Unprivileged(),
+            invalidTurnPhase => InvalidTurnPhase(Id),
+            invalidMove => InvalidMove(Id)
         );
     }
 }
