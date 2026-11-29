@@ -167,12 +167,10 @@ public sealed class Game : Entity
             return new InvalidTurnPhaseDomainError();
         }
 
-        if (!move.Validate(this))
+        if (!move.Apply(this))
         {
             return new InvalidMoveDomainError();
         }
-
-        // TODO: apply move
 
         return new Success();
     }
