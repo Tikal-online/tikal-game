@@ -1,4 +1,5 @@
 using System.Numerics;
+using Games.Domain.Entities.Moves;
 using Games.Domain.Enums;
 using Games.Domain.Errors;
 using Games.Domain.Events;
@@ -155,6 +156,23 @@ public sealed class Game : Entity
         CurrentTurnPosition = nextPlayer.TurnPosition;
 
         AddDomainEvent(new TurnCompleteDomainEvent(PlayerMapper.PlayerToPlayerEventData(nextPlayer), Id));
+
+        return new Success();
+    }
+
+    public OneOf<Success, InvalidTurnPhaseDomainError, InvalidMoveDomainError> ApplyMove(Move move)
+    {
+        if (TurnPhase != TurnPhase.Actions)
+        {
+            return new InvalidTurnPhaseDomainError();
+        }
+
+        if (!move.Validate(this))
+        {
+            return new InvalidMoveDomainError();
+        }
+
+        // TODO: apply move
 
         return new Success();
     }
