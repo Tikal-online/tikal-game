@@ -50,6 +50,15 @@ public sealed partial class GamesController
         );
     }
 
+    private ObjectResult InvalidMove(long gameId)
+    {
+        return Problem(
+            title: "Invalid move",
+            detail: $"Provided move is not valid on game with ID {gameId}",
+            statusCode: StatusCodes.Status409Conflict
+        );
+    }
+
     private ObjectResult TileMustBeDrawnFirst(long gameId)
     {
         return Problem(
