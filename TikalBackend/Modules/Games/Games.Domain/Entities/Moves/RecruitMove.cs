@@ -9,18 +9,19 @@ public sealed class RecruitMove : Move
 
     public required TroopType TroopType { get; init; }
 
-    private static readonly IReadOnlyList<MoveRule<RecruitMove>> Rules =
-    [
-        RecruitMoveRules.MustBeValidRecruitField
-    ];
-
-    public bool Validate(Game game) => Rules.All(rule => rule(game, this));
-}
-
-public static class RecruitMoveRules
-{
-    public static bool MustBeValidRecruitField(Game _, RecruitMove move)
+    public bool Apply(Game game)
     {
-        return move.Coordinate.Q == 0 && move.Coordinate.R == 0;
+        var validTiles = game.GetRecruitableTiles();
+
+        var tile = validTiles.FirstOrDefault(t => t.Coordinate == Coordinate);
+
+        if (tile is null)
+        {
+            return false;
+        }
+
+        tile.RecruitTroop(game.CurrentPlayer, TroopType);
+
+        return true;
     }
 }

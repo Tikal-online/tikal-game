@@ -23,4 +23,25 @@ public abstract class Tile
     {
         Costs = Costs.Rotate(steps);
     }
+
+    public void RecruitTroop(Player player, TroopType troopType)
+    {
+        var existing = TroopAssignments.FirstOrDefault(a => a.Player == player && a.TroopType == troopType);
+
+        if (existing is not null)
+        {
+            existing.Count += 1;
+            return;
+        }
+
+        var newAssignment = new TroopAssignment()
+        {
+            Tile = this,
+            Player = player,
+            TroopType = troopType,
+            Count = 1
+        };
+
+        TroopAssignments.Add(newAssignment);
+    }
 }

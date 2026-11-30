@@ -50,4 +50,42 @@ public sealed class RecruitMoveTests
         // then
         Assert.IsType<Success>(result.Value);
     }
+
+    [Theory]
+    [ClassData(typeof(ValidRecruitMoves))]
+    public void GivenValidMove_WhenApplyMove_ThenAddsTroopAssignment(Game game, RecruitMove move)
+    {
+        // when
+        game.ApplyMove(move);
+
+        var tile = game.Tiles.Single(t => t.Coordinate == move.Coordinate);
+
+        var assignment = tile.TroopAssignments.FirstOrDefault(ta => ta.Player == game.CurrentPlayer && ta.TroopType == move.TroopType);
+
+        // then
+        Assert.Multiple(
+            () => Assert.NotNull(assignment),
+            () => Assert.Equal(1, assignment?.Count)
+        );
+    }
+
+    [Theory]
+    [ClassData(typeof(ValidRecruitMoves))]
+    public void GivenValidMove_WhenApplyMoveMultipleTimes_ThenUpdatesSameTroopAssigment(Game game, RecruitMove move)
+    {
+        // when
+        game.ApplyMove(move);
+        game.ApplyMove(move);
+        game.ApplyMove(move);
+
+        var tile = game.Tiles.Single(t => t.Coordinate == move.Coordinate);
+
+        var assignment = tile.TroopAssignments.FirstOrDefault(ta => ta.Player == game.CurrentPlayer && ta.TroopType == move.TroopType);
+
+        // then
+        Assert.Multiple(
+            () => Assert.NotNull(assignment),
+            () => Assert.Equal(3, assignment?.Count)
+        );
+    }
 }
