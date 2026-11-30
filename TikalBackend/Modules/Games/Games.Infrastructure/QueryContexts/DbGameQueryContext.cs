@@ -16,7 +16,7 @@ public sealed class DbGameQueryContext : GameQueryContext
 
     public Task<Game?> GetByUserId(string userId, CancellationToken cancellationToken)
     {
-        return gamesDbContext.Games.AsNoTracking()
+        return gamesDbContext.Games.AsNoTrackingWithIdentityResolution()
             .Include(game => game.Players)
             .Include(game => game.Tiles)
             .ThenInclude(tile => tile.TroopAssignments)

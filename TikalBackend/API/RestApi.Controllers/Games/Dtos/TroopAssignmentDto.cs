@@ -9,4 +9,6 @@ public sealed record TroopAssignmentDto
     public required TroopTypeDto TroopType { get; init; }
 
     public required int Count { get; init; }
+
+    public required string UserId { get; init; }
 }
