@@ -40,7 +40,7 @@ public sealed class PlaceTileTests(AppFactoryFixture fixture) : IntegrationTestF
 
     [Theory]
     [ClassData(typeof(InvalidPlaceTileDtos))]
-    public Task GivenInvalidPlaceTileDto_WhenPlaceTile_ThenReturnsUnauthorized(PlaceTileDto placeTileDto)
+    public Task GivenInvalidPlaceTileDto_WhenPlaceTile_ThenReturnsBadRequest(PlaceTileDto placeTileDto)
     {
         return RunTracked(async () =>
         {
