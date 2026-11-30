@@ -194,6 +194,14 @@ public sealed class Game : Entity
     }
 
     /// <summary>
+    /// Gets all tiles eligible for unit recruitment
+    /// </summary>
+    public IEnumerable<Tile> GetRecruitableTiles()
+    {
+        return Tiles.Where(t => t.Coordinate == new HexCoordinate(0, 0));
+    }
+
+    /// <summary>
     /// Gets the next Player in the turn order
     /// </summary>
     private Player GetNextPlayer()

@@ -11,6 +11,17 @@ public sealed class RecruitMove : Move
 
     public bool Apply(Game game)
     {
-        return Coordinate.Q == 0 && Coordinate.R == 0;
+        var validTiles = game.GetRecruitableTiles();
+
+        var tile = validTiles.FirstOrDefault(t => t.Coordinate == Coordinate);
+
+        if (tile is null)
+        {
+            return false;
+        }
+
+        tile.RecruitTroop(game.CurrentPlayer, TroopType);
+
+        return true;
     }
 }
