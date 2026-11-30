@@ -23,6 +23,11 @@ internal static class GameUrl
         return $"Games/{id}/Tiles";
     }
 
+    public static string ApplyMove(long id)
+    {
+        return $"Games/{id}/Move";
+    }
+
     public static string EndTurn(long id)
     {
         return $"Games/{id}/Turn/End";
