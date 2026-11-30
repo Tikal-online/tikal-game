@@ -11,8 +11,6 @@ public abstract class Tile
 
     public Game Game { get; set; } = null!;
 
-    public abstract TileType Type { get; }
-
     public required TravelCosts Costs { get; set; }
 
     public required HexCoordinate Coordinate { get; init; }

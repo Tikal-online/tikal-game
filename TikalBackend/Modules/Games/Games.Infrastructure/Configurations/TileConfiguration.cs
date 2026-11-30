@@ -1,5 +1,4 @@
 using Games.Domain.Entities;
-using Games.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -12,12 +11,10 @@ internal sealed class TileConfiguration : IEntityTypeConfiguration<Tile>
         builder.HasKey(x => x.Id);
 
         builder.HasDiscriminator<int>("TileType")
-            .HasValue<EmptyTile>((int)TileType.Empty)
-            .HasValue<TreasureTile>((int)TileType.Treasure)
-            .HasValue<VolcanoTile>((int)TileType.Volcano)
-            .HasValue<TempleTile>((int)TileType.Temple);
-
-        builder.Ignore(x => x.Type);
+            .HasValue<EmptyTile>(0)
+            .HasValue<TempleTile>(1)
+            .HasValue<TreasureTile>(2)
+            .HasValue<VolcanoTile>(3);
 
         builder.ComplexProperty(x => x.Costs,
             costs =>
