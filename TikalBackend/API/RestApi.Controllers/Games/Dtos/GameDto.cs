@@ -14,4 +14,6 @@ public record GameDto
 
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public TurnPhaseDto TurnPhase { get; set; }
+
+    public required int RemainingActionPoints { get; set; }
 }

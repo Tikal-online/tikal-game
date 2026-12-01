@@ -15,4 +15,6 @@ public sealed record GameModel
     public int CurrentTurnPosition { get; set; }
 
     public TurnPhaseModel TurnPhase { get; set; }
+
+    public required int RemainingActionPoints { get; set; }
 }
