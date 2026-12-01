@@ -71,6 +71,24 @@ public sealed class RecruitMoveTests
 
     [Theory]
     [ClassData(typeof(ValidRecruitMoves))]
+    public void GivenValidMove_WhenApplyMove_ThenDeductsActionPoints(Game game, RecruitMove move)
+    {
+        // given
+        var pointsBefore = game.RemainingActionPoints;
+
+        // when
+        game.ApplyMove(move);
+
+        var tile = game.Tiles.Single(t => t.Coordinate == move.Coordinate);
+
+        var assignment = tile.TroopAssignments.FirstOrDefault(ta => ta.Player == game.CurrentPlayer && ta.TroopType == move.TroopType);
+
+        // then
+        Assert.Equal(pointsBefore, game.RemainingActionPoints + 1);
+    }
+
+    [Theory]
+    [ClassData(typeof(ValidRecruitMoves))]
     public void GivenValidMove_WhenApplyMoveMultipleTimes_ThenUpdatesSameTroopAssigment(Game game, RecruitMove move)
     {
         // when
