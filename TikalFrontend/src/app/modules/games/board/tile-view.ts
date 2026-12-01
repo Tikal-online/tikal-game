@@ -18,6 +18,9 @@ const TILE_COLOURS: Record<Tile['type'], string> = {
 // a tile previewed on a place it can not be set on
 const INVALID_COLOUR = '#c0392b';
 
+// the pieces of a player stand in this order, leaders first
+const TROOP_ORDER: Record<TroopType, number> = { Leader: 0, Worker: 1 };
+
 export class TileView implements Hoverable {
   readonly object = new Group();
 
@@ -103,7 +106,7 @@ export class TileView implements Hoverable {
       }
 
       const pieces = piecesByPlayer.get(userId) ?? [];
-      pieces.push(...Array<TroopType>(count).fill(troopType));
+      pieces.push(...new Array<TroopType>(count).fill(troopType));
       piecesByPlayer.set(userId, pieces);
     }
 
@@ -122,7 +125,7 @@ export class TileView implements Hoverable {
 
     for (const [userId, pieces] of piecesByPlayer) {
       const colour = this.playerColours.get(userId)!;
-      const ordered = [...pieces].sort((a, b) => (a === b ? 0 : a === 'Leader' ? -1 : 1));
+      const ordered = [...pieces].sort((a, b) => TROOP_ORDER[a] - TROOP_ORDER[b]);
 
       for (const type of ordered) {
         // more pieces than places: the rest share places, which only happens with a lot of troops

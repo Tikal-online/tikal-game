@@ -51,7 +51,7 @@ function edgeFacing(angle: number): keyof TravelCost {
     return (x * Math.cos(angle) + z * Math.sin(angle)) / Math.hypot(x, z);
   };
 
-  return (Object.keys(EDGE_OFFSETS) as (keyof TravelCost)[]).reduce((best, edge) =>
-    alignment(edge) > alignment(best) ? edge : best,
-  );
+  const edges = Object.keys(EDGE_OFFSETS) as (keyof TravelCost)[];
+
+  return edges.reduce((best, edge) => (alignment(edge) > alignment(best) ? edge : best), edges[0]);
 }
