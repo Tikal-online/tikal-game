@@ -100,9 +100,9 @@
       },
       "WolverineFx": {
         "type": "Direct",
-        "requested": "[6.66.0, )",
-        "resolved": "6.66.0",
-        "contentHash": "xhkFc5TD5FfEsV1KH9SCeTmRkHti6v4dob7gIEpoo//oBwusEwQ/5KrNwGs1r1X4DKyLY/jaggt5NDA/WiD1Dw==",
+        "requested": "[6.67.0, )",
+        "resolved": "6.67.0",
+        "contentHash": "Q3zxrox9IDcy0pLwE44MBfb1cdzeGytGkBRZZGzZQWO0YahMDOG0ZQIB7ncvSSZGQpB0Fe+Y3dQf8oB59EW08w==",
         "dependencies": {
           "Cronos": "0.11.0",
           "JasperFx": "2.102.0",
@@ -126,12 +126,12 @@
       },
       "WolverineFx.FluentValidation": {
         "type": "Direct",
-        "requested": "[6.66.0, )",
-        "resolved": "6.66.0",
-        "contentHash": "L2/2d3J7xhUOs2S02WxvDVbAVvknEjcU5fqhuSkuwNcrjHlm/+3QKg6mxMgucWXRB8xtalkYfY5aQbwg140z6A==",
+        "requested": "[6.67.0, )",
+        "resolved": "6.67.0",
+        "contentHash": "PZ7HEsCUh46yp/nKbpMy6LF09MLs4Gr48xBumrPx2hGqhDOQismVQoBi2kUwZZxhxSsZ9i2s0dn9jjBC8D7Nig==",
         "dependencies": {
           "FluentValidation": "12.0.0",
-          "WolverineFx": "6.66.0"
+          "WolverineFx": "6.67.0"
         }
       },
       "WolverineFx.Postgresql": {
@@ -733,7 +733,7 @@
           "Lobbies.Contracts": "[1.0.0, )",
           "Riok.Mapperly": "[4.3.1, )",
           "Shared.Api": "[1.0.0, )",
-          "WolverineFX": "[6.66.0, )"
+          "WolverineFX": "[6.67.0, )"
         }
       },
       "shared.api": {
@@ -753,7 +753,7 @@
           "Lobbies.Contracts": "[1.0.0, )",
           "Riok.Mapperly": "[4.3.1, )",
           "Shared.Api": "[1.0.0, )",
-          "WolverineFX": "[6.66.0, )"
+          "WolverineFX": "[6.67.0, )"
         }
       },
       "FluentValidation": {
