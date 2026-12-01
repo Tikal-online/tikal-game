@@ -349,5 +349,64 @@ public class InvalidRecruitMoves : TheoryData<Game, RecruitMove>
                 TroopType = TroopType.Leader
             }
         );
+        // a worker on the recruit field (0, 0), which would be valid, but the turn has no action points left
+        Add(
+            new Game
+            {
+                LobbyId = 6,
+                TurnPhase = TurnPhase.Actions,
+                CurrentTurnPosition = 0,
+                RemainingActionPoints = 0,
+                Players =
+                [
+                    new Player
+                    {
+                        UserId = "ebb73b46-d8fd-460e-ae24-848d8c20141f",
+                        Name = "Player1",
+                        Colour = Colour.Red,
+                        Points = 0,
+                        TurnPosition = 0
+                    },
+                    new Player
+                    {
+                        UserId = "1a6a2a19-d2a3-46eb-b732-da1550ccc8d1",
+                        Name = "Player2",
+                        Colour = Colour.Black,
+                        Points = 0,
+                        TurnPosition = 1
+                    }
+                ],
+                Tiles =
+                [
+                    new EmptyTile
+                    {
+                        Costs = new TravelCosts(North: 1, NorthEast: 1, SouthEast: 1),
+                        Coordinate = new HexCoordinate(0, 0)
+                    },
+                    new TempleTile
+                    {
+                        TempleLevel = 1,
+                        Costs = new TravelCosts(North: 1, NorthEast: 1, South: 1),
+                        Coordinate = new HexCoordinate(0, -1)
+                    },
+                    new EmptyTile
+                    {
+                        Costs = new TravelCosts(North: 1, NorthEast: 1, SouthEast: 1),
+                        Coordinate = new HexCoordinate(1, -1)
+                    },
+                    new TempleTile
+                    {
+                        TempleLevel = 1,
+                        Costs = new TravelCosts(NorthEast: 1, NorthWest: 1),
+                        Coordinate = new HexCoordinate(1, 0)
+                    }
+                ]
+            },
+            new RecruitMove
+            {
+                Coordinate = new HexCoordinate(0, 0),
+                TroopType = TroopType.Worker
+            }
+        );
     }
 }
