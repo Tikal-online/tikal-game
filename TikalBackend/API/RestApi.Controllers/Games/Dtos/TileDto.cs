@@ -12,4 +12,6 @@ public abstract record TileDto
     public required TravelCostDto Costs { get; set; }
 
     public required HexCoordinateDto Coordinate { get; set; }
+
+    public List<TroopAssignmentDto> TroopAssignments { get; set; } = [];
 }

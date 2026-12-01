@@ -7,6 +7,7 @@ namespace Games.Domain.Mappers;
 [Mapper]
 internal static partial class GameMapper
 {
+    // Domain --> EventData
     public static partial GameEventData GameToGameEventData(Game game);
 
     [MapDerivedType<EmptyTile, EmptyTileEventData>]
@@ -14,4 +15,7 @@ internal static partial class GameMapper
     [MapDerivedType<VolcanoTile, VolcanoTileEventData>]
     [MapDerivedType<TempleTile, TempleTileEventData>]
     public static partial TileEventData TileToTileEventData(Tile tile);
+
+    [MapProperty(nameof(TroopAssignment.Player.UserId), nameof(TroopAssignmentEventData.UserId))]
+    private static partial TroopAssignmentEventData TroopAssignmentToTroopAssignmentEventData(TroopAssignment troopAssignment);
 }
