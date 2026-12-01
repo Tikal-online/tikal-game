@@ -136,12 +136,12 @@
       },
       "WolverineFx.Postgresql": {
         "type": "Direct",
-        "requested": "[6.66.0, )",
-        "resolved": "6.66.0",
-        "contentHash": "oobtAeDYrzfr2u02GenpAZKOSXpF68Z06NQ2iffS1a7vMwaBdw9fOYBLNhhpBOcCxXWX1u3saLu7mcQT0sLNnA==",
+        "requested": "[6.67.0, )",
+        "resolved": "6.67.0",
+        "contentHash": "ZVlsDuHhFAsANZHa7eewkFyNMgRuqMAXi75pM+Uwp8c4WSjQ62DKMjV0u4fJI0RqH8TbtUJLeLlaelnru1N0uw==",
         "dependencies": {
           "Weasel.Postgresql": "9.50.0",
-          "WolverineFx.RDBMS": "6.66.0"
+          "WolverineFx.RDBMS": "6.67.0"
         }
       },
       "WolverineFx.RuntimeCompilation": {
@@ -615,11 +615,11 @@
       },
       "WolverineFx.RDBMS": {
         "type": "Transitive",
-        "resolved": "6.66.0",
-        "contentHash": "lif/H90tK0EDo9DjhXN4TE8aKtwEN82HZKFgG7Nimhl9cTE292jFEMLA+7mlP+ip31MKqqdapKz6JzRj1rp0Vw==",
+        "resolved": "6.67.0",
+        "contentHash": "y4rE+5MI62G8lPyKefmUtacqLo+1dJyFoNpbFPamjzHnwLX0w7RU3FKdWoD3TmoL5tDhssC3I45wiZdeqPYKIQ==",
         "dependencies": {
           "Weasel.Core": "9.50.0",
-          "WolverineFx": "6.66.0"
+          "WolverineFx": "6.67.0"
         }
       },
       "accounts.application": {
