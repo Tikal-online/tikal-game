@@ -18,7 +18,7 @@ internal static partial class GameMapper
     public static partial TileModel TileToTileModel(Tile tile);
 
     [MapProperty(nameof(TroopAssignment.Player.UserId), nameof(TroopAssignmentModel.UserId))]
-    private static partial TroopAssignmentModel TroopAssignmentToTroopAssignmentMode(TroopAssignment troopAssignment);
+    private static partial TroopAssignmentModel TroopAssignmentToTroopAssignmentModel(TroopAssignment troopAssignment);
 
     // EventData --> Model
     public static partial GameModel GameEventDataToGameModel(GameEventData game);

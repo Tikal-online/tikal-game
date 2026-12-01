@@ -7,4 +7,6 @@ public abstract record TileEventData
     public required TravelCosts Costs { get; set; }
 
     public required HexCoordinate Coordinate { get; set; }
+
+    public List<TroopAssignmentEventData> TroopAssignments { get; set; } = [];
 }
