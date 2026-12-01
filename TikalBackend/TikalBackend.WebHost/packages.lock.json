@@ -113,15 +113,15 @@
       },
       "WolverineFx.EntityFrameworkCore": {
         "type": "Direct",
-        "requested": "[6.66.0, )",
-        "resolved": "6.66.0",
-        "contentHash": "Omtdzd0BMVP0SbnmRMb4KA95D7L5C/k+eGkTGBD64pfWBymGn+A/aKudSBIRCUChLaJ9lZhFu5lAL+gTKyfAcA==",
+        "requested": "[6.67.0, )",
+        "resolved": "6.67.0",
+        "contentHash": "nF++EOCl1yYHFsIBBTE5o6n+I0lsC4UA2GKbVAgE5mGv4PbpVCXDPgFGIlQLoDPTLv+DtEz5uAQLYZRUfhJ4bQ==",
         "dependencies": {
           "Microsoft.EntityFrameworkCore": "10.0.4",
           "Microsoft.EntityFrameworkCore.Design": "10.0.4",
           "Microsoft.EntityFrameworkCore.Relational": "10.0.4",
           "Weasel.EntityFrameworkCore": "9.50.0",
-          "WolverineFx.RDBMS": "6.66.0"
+          "WolverineFx.RDBMS": "6.67.0"
         }
       },
       "WolverineFx.FluentValidation": {
@@ -615,11 +615,11 @@
       },
       "WolverineFx.RDBMS": {
         "type": "Transitive",
-        "resolved": "6.66.0",
-        "contentHash": "lif/H90tK0EDo9DjhXN4TE8aKtwEN82HZKFgG7Nimhl9cTE292jFEMLA+7mlP+ip31MKqqdapKz6JzRj1rp0Vw==",
+        "resolved": "6.67.0",
+        "contentHash": "y4rE+5MI62G8lPyKefmUtacqLo+1dJyFoNpbFPamjzHnwLX0w7RU3FKdWoD3TmoL5tDhssC3I45wiZdeqPYKIQ==",
         "dependencies": {
           "Weasel.Core": "9.50.0",
-          "WolverineFx": "6.66.0"
+          "WolverineFx": "6.67.0"
         }
       },
       "accounts.application": {
@@ -650,7 +650,7 @@
           "Microsoft.EntityFrameworkCore": "[10.0.13, )",
           "Microsoft.EntityFrameworkCore.Relational": "[10.0.13, )",
           "Npgsql.EntityFrameworkCore.PostgreSQL": "[10.0.3, )",
-          "WolverineFX.EntityFrameworkCore": "[6.66.0, )"
+          "WolverineFX.EntityFrameworkCore": "[6.67.0, )"
         }
       },
       "games.application": {
@@ -686,7 +686,7 @@
           "Microsoft.EntityFrameworkCore": "[10.0.13, )",
           "Microsoft.EntityFrameworkCore.Relational": "[10.0.13, )",
           "Npgsql.EntityFrameworkCore.PostgreSQL": "[10.0.3, )",
-          "WolverineFX.EntityFrameworkCore": "[6.66.0, )"
+          "WolverineFX.EntityFrameworkCore": "[6.67.0, )"
         }
       },
       "lobbies.application": {
@@ -722,7 +722,7 @@
           "Microsoft.EntityFrameworkCore": "[10.0.13, )",
           "Microsoft.EntityFrameworkCore.Relational": "[10.0.13, )",
           "Npgsql.EntityFrameworkCore.PostgreSQL": "[10.0.3, )",
-          "WolverineFX.EntityFrameworkCore": "[6.66.0, )"
+          "WolverineFX.EntityFrameworkCore": "[6.67.0, )"
         }
       },
       "restapi.controllers": {
