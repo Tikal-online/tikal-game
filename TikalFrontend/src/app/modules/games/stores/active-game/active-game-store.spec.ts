@@ -534,6 +534,7 @@ describe('ActiveGameStore', () => {
     templeLevel: 2,
     costs: { north: 0, northEast: 1, southEast: 0, south: 2, southWest: 0, northWest: 0 },
     coordinate: { q: 4, r: -3 },
+    troopAssignments: [],
   };
 
   test.for<Game>(GAME_TESTCASES)(

@@ -1,3 +1,5 @@
+import { TroopAssignment } from './troop-assignment';
+
 export type HexCoordinate = {
   q: number;
   r: number;
@@ -15,6 +17,7 @@ export type TravelCost = {
 type TileBase = {
   costs: TravelCost;
   coordinate: HexCoordinate;
+  troopAssignments: TroopAssignment[];
 };
 
 export type EmptyTile = TileBase & {

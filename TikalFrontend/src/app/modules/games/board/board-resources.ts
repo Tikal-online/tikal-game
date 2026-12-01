@@ -6,18 +6,21 @@ import {
   CylinderGeometry,
   DataTexture,
   EdgesGeometry,
+  LatheGeometry,
   MeshBasicMaterial,
   MeshToonMaterial,
   NearestFilter,
   RedFormat,
   SRGBColorSpace,
+  Vector2,
 } from 'three';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { Colour } from '../../../core/models/colour';
 import { HEX_SIZE } from './hex-layout';
 
-const TILE_HEIGHT = 0.3;
+export const TILE_HEIGHT = 0.3;
 
 // places without a tile are flat, muted plates
 const SLOT_HEIGHT = 0.05;
@@ -44,6 +47,24 @@ const COST_BAR_INSET = 0.07;
 // colour of the bars for a cost of 1, 2 and 3
 const COST_BAR_COLOURS = ['#9aa09b', '#e8862a', '#d0402f'];
 
+// troops: a worker is a flat disc, a leader is a pawn
+const WORKER_HEIGHT = 0.06;
+const WORKER_RADIUS = 0.09;
+const LEADER_RADIUS = 0.1;
+const LEADER_HEIGHT = 0.32;
+
+// the curved surfaces of the pieces get no ink line, only edges sharper than this (in degrees)
+const PIECE_OUTLINE_ANGLE = 30;
+
+// the colours the player cards use, black is lifted a little so the light bands stay visible
+const PLAYER_COLOURS: Record<Colour, string> = {
+  Red: '#ef4444',
+  Black: '#2e3330',
+  Green: '#22c55e',
+  Blue: '#3b82f6',
+  Yellow: '#eab308',
+};
+
 // ink lines along the edges, in css pixels
 const OUTLINE_COLOUR = '#0f1d14';
 const OUTLINE_WIDTH = 2;
@@ -60,6 +81,17 @@ export class BoardResources {
   readonly slotOutlineGeometry = createOutlineGeometry(this.slotGeometry);
 
   readonly outlineMaterial = new LineMaterial({ color: OUTLINE_COLOUR, linewidth: OUTLINE_WIDTH });
+
+  // Troops
+  readonly workerGeometry = createWorkerGeometry();
+
+  readonly workerOutlineGeometry = createOutlineGeometry(this.workerGeometry, PIECE_OUTLINE_ANGLE);
+
+  readonly leaderGeometry = createLeaderGeometry();
+
+  readonly leaderOutlineGeometry = createOutlineGeometry(this.leaderGeometry, PIECE_OUTLINE_ANGLE);
+
+  private readonly pieceMaterialsByColour = new Map<Colour, MeshToonMaterial>();
 
   // Travel costs
   private readonly costBarMaterials = COST_BAR_COLOURS.map(
@@ -98,6 +130,18 @@ export class BoardResources {
     return this.tileMaterials(SLOT_COLOUR, highlighted);
   }
 
+  // one material for the whole piece, the pawn has no material groups like the tiles
+  pieceMaterial(colour: Colour): MeshToonMaterial {
+    let material = this.pieceMaterialsByColour.get(colour);
+
+    if (!material) {
+      material = this.toon(new Color(PLAYER_COLOURS[colour]));
+      this.pieceMaterialsByColour.set(colour, material);
+    }
+
+    return material;
+  }
+
   // the bars of a cost at the edge facing +z, null for a cost of 0
   costBars(cost: number): { geometry: BufferGeometry; material: MeshBasicMaterial } | null {
     if (cost <= 0) {
@@ -114,6 +158,10 @@ export class BoardResources {
     this.tileOutlineGeometry.dispose();
     this.slotGeometry.dispose();
     this.slotOutlineGeometry.dispose();
+    this.workerGeometry.dispose();
+    this.workerOutlineGeometry.dispose();
+    this.leaderGeometry.dispose();
+    this.leaderOutlineGeometry.dispose();
     this.outlineMaterial.dispose();
     this.costBarMaterials.forEach((material) => material.dispose());
     this.costBarGeometries.forEach((geometry) => geometry.dispose());
@@ -124,6 +172,9 @@ export class BoardResources {
     }
 
     this.tileMaterialsByColour.clear();
+
+    this.pieceMaterialsByColour.forEach((material) => material.dispose());
+    this.pieceMaterialsByColour.clear();
   }
 
   private toon(color: Color): MeshToonMaterial {
@@ -156,14 +207,47 @@ function createHexPrism(height: number): CylinderGeometry {
 }
 
 // ink lines around the top, around the bottom and up the corners
-function createOutlineGeometry(geometry: CylinderGeometry): LineSegmentsGeometry {
-  const edges = new EdgesGeometry(geometry);
+function createOutlineGeometry(
+  geometry: BufferGeometry,
+  thresholdAngle?: number,
+): LineSegmentsGeometry {
+  const edges = new EdgesGeometry(geometry, thresholdAngle);
 
   // plain webgl lines are always one pixel thin, these fat lines keep their width in css pixels
   const lines = new LineSegmentsGeometry().fromEdgesGeometry(edges);
   edges.dispose();
 
   return lines;
+}
+
+// a disc standing on the ground plane
+function createWorkerGeometry(): CylinderGeometry {
+  const geometry = new CylinderGeometry(WORKER_RADIUS, WORKER_RADIUS, WORKER_HEIGHT, 16);
+  geometry.translate(0, WORKER_HEIGHT / 2, 0);
+
+  return geometry;
+}
+
+// a pawn standing on the ground plane: a wide foot, a narrowing body and a round head
+function createLeaderGeometry(): LatheGeometry {
+  const r = LEADER_RADIUS;
+  const h = LEADER_HEIGHT;
+
+  const profile = [
+    new Vector2(0, 0),
+    new Vector2(r, 0),
+    new Vector2(r, h * 0.12),
+    new Vector2(r * 0.55, h * 0.2),
+    new Vector2(r * 0.4, h * 0.62),
+    new Vector2(r * 0.7, h * 0.7),
+    ...Array.from({ length: 7 }, (_, step) => {
+      const angle = (step / 6) * (Math.PI / 2);
+
+      return new Vector2(r * 0.6 * Math.cos(angle), h * 0.8 + r * 0.6 * Math.sin(angle));
+    }),
+  ];
+
+  return new LatheGeometry(profile, 16);
 }
 
 // for each cost from 1 to MAX_COST its bars on top of a tile, parallel to the edge facing +z and stacked towards the centre

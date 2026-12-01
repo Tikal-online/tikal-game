@@ -7,6 +7,9 @@ import { Player } from '../../models/player';
 import { Tile } from '../../models/tile';
 import { AccountStore } from '../../../../core/stores/account-store/account-store';
 
+// applied to each tile type on its own, a plain Omit on the union would lose the type specific fields
+type WithoutTroops<T extends Tile> = T extends Tile ? Omit<T, 'troopAssignments'> : never;
+
 @Service({ autoProvided: false })
 export class ActiveGameConnection {
   readonly connectionStatus$ = new Subject<ConnectionStatus>();
@@ -41,8 +44,9 @@ export class ActiveGameConnection {
       this.turnCompleted$.next({ ...nextPlayer, isMe: this.accountStore.isMe(nextPlayer.userId) });
     });
 
-    this.connection.on('TilePlaced', (tile: Tile) => {
-      this.tilePlaced$.next(tile);
+    // the hub sends the tile without troops, a tile that was just placed has none
+    this.connection.on('TilePlaced', (tile: WithoutTroops<Tile>) => {
+      this.tilePlaced$.next({ ...tile, troopAssignments: [] });
     });
 
     this.connection.on('GameCompleted', () => {
