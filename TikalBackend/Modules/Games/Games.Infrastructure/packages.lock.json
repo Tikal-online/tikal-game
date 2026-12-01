@@ -716,7 +716,7 @@
       },
       "WolverineFx": {
         "type": "CentralTransitive",
-        "requested": "[6.66.0, )",
+        "requested": "[6.67.0, )",
         "resolved": "6.66.0",
         "contentHash": "xhkFc5TD5FfEsV1KH9SCeTmRkHti6v4dob7gIEpoo//oBwusEwQ/5KrNwGs1r1X4DKyLY/jaggt5NDA/WiD1Dw==",
         "dependencies": {
