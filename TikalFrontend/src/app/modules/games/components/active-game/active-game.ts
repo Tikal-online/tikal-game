@@ -29,6 +29,8 @@ export class ActiveGameComponent {
 
   readonly boardTiles = computed(() => this.activeGameStore.game()?.tiles ?? []);
 
+  readonly boardPlayers = computed(() => this.activeGameStore.game()?.players ?? []);
+
   readonly isMenuOpen = signal(false);
 
   // actions

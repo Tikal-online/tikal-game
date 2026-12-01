@@ -14,6 +14,7 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import { HintComponent } from 'tikal-ui-components';
 import { BoardView } from '../../board/board-view';
 import { HexCoordinate, Tile } from '../../models/tile';
+import { Player } from '../../models/player';
 
 @Component({
   selector: 'tikal-game-board',
@@ -23,6 +24,9 @@ import { HexCoordinate, Tile } from '../../models/tile';
 })
 export class GameBoardComponent {
   readonly tiles = input.required<readonly Tile[]>();
+
+  /** The players of the game, their troops on the tiles are shown in their colour. */
+  readonly players = input<readonly Player[]>([]);
 
   /** The drawn tile at its coordinate, shown while the mouse is over a free place. */
   readonly pendingTile = input<Tile | null>(null);
@@ -54,6 +58,9 @@ export class GameBoardComponent {
       });
       this.view.set(view);
     });
+
+    // before the tiles, their troops need the colours of the players
+    effect(() => this.view()?.setPlayers(this.players()));
 
     effect(() => this.view()?.setTiles(this.tiles()));
 

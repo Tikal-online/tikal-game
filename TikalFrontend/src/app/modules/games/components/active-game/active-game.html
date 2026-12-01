@@ -3,6 +3,7 @@
     <tikal-game-board
       [canPlacePendingTile]="activeGameStore.canPlaceDrawnTile()"
       [pendingTile]="activeGameStore.rotatedDrawnTile()"
+      [players]="boardPlayers()"
       [tiles]="boardTiles()"
       (hoveredPlaceChange)="activeGameStore.moveDrawnTile($event)"
       (placeClick)="activeGameStore.placeDrawnTile($event)"

@@ -1,4 +1,6 @@
 import { DirectionalLight, Group, HemisphereLight, Scene, WebGLRenderer } from 'three';
+import { Colour } from '../../../core/models/colour';
+import { Player } from '../models/player';
 import { HexCoordinate, Tile } from '../models/tile';
 import { BoardCamera } from './utils/board-camera';
 import { BoardClick } from './utils/board-click';
@@ -43,6 +45,9 @@ export class BoardView {
 
   private readonly tileViews = new Map<string, TileView>();
 
+  // the colour of each player by user id, the troops on the tiles are shown in it
+  private readonly playerColours = new Map<string, Colour>();
+
   // Active turn helpers
   private preview: TileView | null = null;
 
@@ -76,6 +81,12 @@ export class BoardView {
     this.startRenderLoop();
   }
 
+  setPlayers(players: readonly Player[]): void {
+    for (const player of players) {
+      this.playerColours.set(player.userId, player.colour);
+    }
+  }
+
   setTiles(tiles: readonly Tile[]): void {
     const keys = new Set<string>();
 
@@ -88,7 +99,7 @@ export class BoardView {
       if (existing) {
         existing.update(tile);
       } else {
-        const view = new TileView(tile, this.resources);
+        const view = new TileView(tile, this.resources, this.playerColours);
         this.tileViews.set(key, view);
         this.tiles.add(view.object);
       }

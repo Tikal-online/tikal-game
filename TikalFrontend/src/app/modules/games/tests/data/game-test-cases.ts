@@ -24,10 +24,29 @@ export const GAME_TESTCASES: Game[] = [
       },
     ],
     tiles: [
-      { type: 'empty', costs: COSTS, coordinate: { q: 0, r: 0 } },
-      { type: 'treasure', costs: COSTS, coordinate: { q: 1, r: 0 } },
-      { type: 'volcano', costs: COSTS, coordinate: { q: 0, r: 1 } },
-      { type: 'temple', costs: COSTS, coordinate: { q: -1, r: 1 }, templeLevel: 3 },
+      {
+        type: 'empty',
+        costs: COSTS,
+        coordinate: { q: 0, r: 0 },
+        troopAssignments: [
+          { troopType: 'Leader', count: 1, userId: 'u1' },
+          { troopType: 'Worker', count: 3, userId: 'u1' },
+        ],
+      },
+      { type: 'treasure', costs: COSTS, coordinate: { q: 1, r: 0 }, troopAssignments: [] },
+      {
+        type: 'volcano',
+        costs: COSTS,
+        coordinate: { q: 0, r: 1 },
+        troopAssignments: [{ troopType: 'Worker', count: 1, userId: 'u1' }],
+      },
+      {
+        type: 'temple',
+        costs: COSTS,
+        coordinate: { q: -1, r: 1 },
+        templeLevel: 3,
+        troopAssignments: [],
+      },
     ],
     currentTurnPosition: 0,
     turnPhase: 'PlaceTile',
