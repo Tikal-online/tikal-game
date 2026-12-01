@@ -25,6 +25,9 @@ internal sealed class GameConfiguration : IEntityTypeConfiguration<Game>
         builder.Property(x => x.CurrentTurnPosition)
             .IsRequired();
 
+        builder.Property(x => x.RemainingActionPoints)
+            .IsRequired();
+
         builder.HasMany(x => x.Tiles)
             .WithOne(x => x.Game)
             .HasForeignKey(x => x.GameId)

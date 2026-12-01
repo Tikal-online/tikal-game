@@ -16,6 +16,7 @@ public class InvalidTilePlacementGames : TheoryData<Game, HexCoordinate, int>
             {
                 LobbyId = 1,
                 TurnPhase = TurnPhase.PlaceTile,
+                RemainingActionPoints = 10,
                 PendingTile = TileCardIdentifier.A0,
                 DrawnTiles = 1UL << (int)TileCardIdentifier.A0,
                 Players =
@@ -60,6 +61,7 @@ public class InvalidTilePlacementGames : TheoryData<Game, HexCoordinate, int>
             {
                 LobbyId = 2,
                 TurnPhase = TurnPhase.PlaceTile,
+                RemainingActionPoints = 10,
                 PendingTile = TileCardIdentifier.A1,
                 DrawnTiles = 1UL << (int)TileCardIdentifier.A1,
                 Players =
@@ -104,6 +106,7 @@ public class InvalidTilePlacementGames : TheoryData<Game, HexCoordinate, int>
             {
                 LobbyId = 3,
                 TurnPhase = TurnPhase.PlaceTile,
+                RemainingActionPoints = 10,
                 PendingTile = TileCardIdentifier.A5,
                 DrawnTiles = 1UL << (int)TileCardIdentifier.A5,
                 Players =
@@ -148,6 +151,7 @@ public class InvalidTilePlacementGames : TheoryData<Game, HexCoordinate, int>
             {
                 LobbyId = 4,
                 TurnPhase = TurnPhase.PlaceTile,
+                RemainingActionPoints = 10,
                 PendingTile = TileCardIdentifier.A4,
                 DrawnTiles = 1UL << (int)TileCardIdentifier.A4,
                 Players =
@@ -192,6 +196,7 @@ public class InvalidTilePlacementGames : TheoryData<Game, HexCoordinate, int>
             {
                 LobbyId = 5,
                 TurnPhase = TurnPhase.PlaceTile,
+                RemainingActionPoints = 10,
                 PendingTile = TileCardIdentifier.A2,
                 DrawnTiles = 1UL << (int)TileCardIdentifier.A2,
                 Players =
@@ -231,6 +236,7 @@ public class InvalidTilePlacementGames : TheoryData<Game, HexCoordinate, int>
             {
                 LobbyId = 6,
                 TurnPhase = TurnPhase.PlaceTile,
+                RemainingActionPoints = 10,
                 PendingTile = TileCardIdentifier.A1,
                 DrawnTiles = 1UL << (int)TileCardIdentifier.A1,
                 Players =
@@ -275,6 +281,7 @@ public class InvalidTilePlacementGames : TheoryData<Game, HexCoordinate, int>
             {
                 LobbyId = 7,
                 TurnPhase = TurnPhase.PlaceTile,
+                RemainingActionPoints = 10,
                 PendingTile = TileCardIdentifier.A1,
                 DrawnTiles = 1UL << (int)TileCardIdentifier.A1,
                 Players =

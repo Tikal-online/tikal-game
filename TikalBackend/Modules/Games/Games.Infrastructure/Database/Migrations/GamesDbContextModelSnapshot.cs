@@ -43,6 +43,9 @@ namespace Games.Infrastructure.Database.Migrations
                     b.Property<byte?>("PendingTile")
                         .HasColumnType("smallint");
 
+                    b.Property<int>("RemainingActionPoints")
+                        .HasColumnType("integer");
+
                     b.Property<int>("TurnPhase")
                         .HasColumnType("integer");
 
@@ -253,7 +256,7 @@ namespace Games.Infrastructure.Database.Migrations
             modelBuilder.Entity("Games.Domain.Entities.TroopAssignment", b =>
                 {
                     b.HasOne("Games.Domain.Entities.Player", "Player")
-                        .WithMany("TroopAssignments")
+                        .WithMany()
                         .HasForeignKey("PlayerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -274,11 +277,6 @@ namespace Games.Infrastructure.Database.Migrations
                     b.Navigation("Players");
 
                     b.Navigation("Tiles");
-                });
-
-            modelBuilder.Entity("Games.Domain.Entities.Player", b =>
-                {
-                    b.Navigation("TroopAssignments");
                 });
 
             modelBuilder.Entity("Games.Domain.Entities.Tile", b =>

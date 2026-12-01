@@ -42,6 +42,8 @@ public sealed class Game : Entity
     /// </summary>
     public int CurrentTurnPosition { get; set; }
 
+    public required int RemainingActionPoints { get; set; }
+
     public uint Version { get; set; }
 
     public bool HasEnoughPlayers => Players.Count > 1;
