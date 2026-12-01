@@ -15,4 +15,6 @@ public sealed record GameEventData
     public int CurrentTurnPosition { get; set; }
 
     public TurnPhase TurnPhase { get; set; }
+
+    public required int RemainingActionPoints { get; set; }
 }

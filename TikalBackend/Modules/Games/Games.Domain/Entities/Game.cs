@@ -42,6 +42,11 @@ public sealed class Game : Entity
     /// </summary>
     public int CurrentTurnPosition { get; set; }
 
+    /// <summary>
+    /// The remaining points the current player has available to spend on his turn.
+    /// </summary>
+    public required int RemainingActionPoints { get; set; }
+
     public uint Version { get; set; }
 
     public bool HasEnoughPlayers => Players.Count > 1;
@@ -154,6 +159,7 @@ public sealed class Game : Entity
 
         TurnPhase = TurnPhase.PlaceTile;
         CurrentTurnPosition = nextPlayer.TurnPosition;
+        RemainingActionPoints = 10;
 
         AddDomainEvent(new TurnCompleteDomainEvent(PlayerMapper.PlayerToPlayerEventData(nextPlayer), Id));
 
@@ -184,6 +190,7 @@ public sealed class Game : Entity
 
         TurnPhase = TurnPhase.PlaceTile;
         CurrentTurnPosition = nextPlayer.TurnPosition;
+        RemainingActionPoints = 10;
 
         AddDomainEvent(new TurnCompleteDomainEvent(PlayerMapper.PlayerToPlayerEventData(nextPlayer), Id));
     }

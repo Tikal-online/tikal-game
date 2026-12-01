@@ -17,6 +17,7 @@ public class ValidRecruitMoves : TheoryData<Game, RecruitMove>
                 LobbyId = 1,
                 TurnPhase = TurnPhase.Actions,
                 CurrentTurnPosition = 0,
+                RemainingActionPoints = 10,
                 Players =
                 [
                     new Player
@@ -75,6 +76,7 @@ public class ValidRecruitMoves : TheoryData<Game, RecruitMove>
                 LobbyId = 2,
                 TurnPhase = TurnPhase.Actions,
                 CurrentTurnPosition = 1,
+                RemainingActionPoints = 10,
                 Players =
                 [
                     new Player
@@ -133,6 +135,7 @@ public class ValidRecruitMoves : TheoryData<Game, RecruitMove>
                 LobbyId = 3,
                 TurnPhase = TurnPhase.Actions,
                 CurrentTurnPosition = 2,
+                RemainingActionPoints = 10,
                 Players =
                 [
                     new Player
@@ -209,6 +212,7 @@ public class ValidRecruitMoves : TheoryData<Game, RecruitMove>
                 LobbyId = 4,
                 TurnPhase = TurnPhase.Actions,
                 CurrentTurnPosition = 3,
+                RemainingActionPoints = 10,
                 Players =
                 [
                     new Player

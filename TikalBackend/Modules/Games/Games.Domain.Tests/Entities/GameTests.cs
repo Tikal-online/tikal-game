@@ -344,7 +344,8 @@ public sealed class GameTests
         // then
         Assert.Multiple(
             () => Assert.Equal(TurnPhase.PlaceTile, game.TurnPhase),
-            () => Assert.NotEqual(currentPlayer, game.CurrentPlayer)
+            () => Assert.NotEqual(currentPlayer, game.CurrentPlayer),
+            () => Assert.Equal(10, game.RemainingActionPoints)
         );
     }
 

@@ -12,6 +12,7 @@ public static class GameTestCases
         yield return new()
         {
             LobbyId = 1,
+            RemainingActionPoints = 10,
             Players =
             [
                 new Player
@@ -58,6 +59,7 @@ public static class GameTestCases
             TurnPhase = TurnPhase.Actions,
             CurrentTurnPosition = 1,
             DrawnTiles = Drawn(TileCardIdentifier.A0, TileCardIdentifier.A3),
+            RemainingActionPoints = 10,
             Players =
             [
                 new Player
@@ -112,6 +114,7 @@ public static class GameTestCases
             LobbyId = 3,
             TurnPhase = TurnPhase.PlaceTile,
             CurrentTurnPosition = 3,
+            RemainingActionPoints = 10,
             Players =
             [
                 new Player
@@ -169,6 +172,7 @@ public static class GameTestCases
             TurnPhase = TurnPhase.Actions,
             CurrentTurnPosition = 2,
             DrawnTiles = Drawn(TileCardIdentifier.A1, TileCardIdentifier.A2, TileCardIdentifier.A4),
+            RemainingActionPoints = 10,
             Players =
             [
                 new Player

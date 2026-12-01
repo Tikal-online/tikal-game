@@ -23,6 +23,7 @@ public sealed class LobbyStartedIntegrationEventHandler
         {
             LobbyId = notification.Lobby.Id,
             Players = players,
+            RemainingActionPoints = 10,
             Tiles =
             [
                 new EmptyTile
